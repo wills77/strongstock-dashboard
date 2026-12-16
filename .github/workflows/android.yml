@@ -1,0 +1,64 @@
+name: Build Strongstock Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android-app/**"
+      - "index.html"
+      - "assets/**"
+      - ".github/workflows/android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Strongstock
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android wrapper dependencies
+        working-directory: android-app
+        run: npm install
+
+      - name: Prepare the offline Strongstock web app
+        shell: bash
+        run: |
+          mkdir -p android-app/www/assets
+          cp index.html android-app/www/index.html
+          cp -R assets/fonts android-app/www/assets/fonts
+
+      - name: Add Android platform and custom icon
+        working-directory: android-app
+        run: |
+          npx cap add android
+          npx @capacitor/assets generate --android --assetPath ../assets --iconBackgroundColor '#1f7048'
+          npx cap sync android
+
+      - name: Build installable APK
+        working-directory: android-app/android
+        run: ./gradlew assembleDebug
+
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Strongstock-Android-APK
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
