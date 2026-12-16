@@ -1,0 +1,11 @@
+{
+  "appId": "com.strongstock.mobile",
+  "appName": "Strongstock",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
