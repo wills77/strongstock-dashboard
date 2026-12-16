@@ -1,16 +1,25 @@
-# Strongstock
+# Strongstock Desktop
 
-Prototype statique en français pour la gestion de stock des PME et petits commerces.
+Application Windows installable de Strongstock, basée sur l’interface actuelle. Elle ouvre la page dans une fenêtre Electron native, sans navigateur externe, et embarque les polices et l’icône pour fonctionner hors ligne.
 
-## Lancer en local
+## Installation
 
-Ouvrir `index.html` dans un navigateur moderne. Les produits, le compte de démonstration et les préférences de devise sont conservés dans le stockage local du navigateur.
+Téléchargez `Strongstock Setup 1.0.0.exe`, lancez-le, puis choisissez le dossier d’installation. L’installateur crée les raccourcis du menu Démarrer et du bureau.
 
-## Publication
+La première connexion utilise `gestu` / `gestu123`. Changez le mot de passe depuis le profil administrateur après la première ouverture.
 
-Le site peut être publié comme site statique depuis la racine du dépôt. Aucune étape de compilation n'est nécessaire.
+## Générer l’installateur
 
-## Limites du prototype
+Prérequis : Node.js 24.
 
-Cette version n'a pas de serveur ni de base de données partagée. Les comptes et produits sont enregistrés dans le navigateur de chaque utilisateur. L'écran de connexion est une démonstration et ne constitue pas une protection d'accès pour des données réelles.
+```powershell
+npm ci
+npm run dist:win
+```
+
+Le fichier d’installation est créé dans `dist-installer/`. Le workflow GitHub Actions `Build Windows installer` produit aussi l’installateur comme artefact téléchargeable lors d’une mise à jour de `main`.
+
+## Données et accès
+
+Les produits, préférences et identifiants du compte de démonstration sont enregistrés localement dans le profil Windows de l’utilisateur. Cette version n’a pas de serveur ni de base de données partagée; l’écran de connexion ne sécurise pas des données de production.
 

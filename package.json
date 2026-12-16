@@ -1,0 +1,59 @@
+{
+  "name": "strongstock-desktop",
+  "version": "1.0.0",
+  "description": "Application bureau Strongstock pour Windows",
+  "main": "electron/main.cjs",
+  "author": "Strongstock",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.strongstock.desktop",
+    "productName": "Strongstock",
+    "directories": {
+      "output": "dist-installer",
+      "buildResources": "build"
+    },
+    "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
+    "files": [
+      "index.html",
+      "electron/**/*",
+      "assets/fonts/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Strongstock"
+    }
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2"
+  }
+}
+
